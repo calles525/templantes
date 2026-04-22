@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigitalForge — Servicios Digitales de Alto Impacto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #ffffff; }
+    ::-webkit-scrollbar-thumb { background: #e5e5e5; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4d4d4; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+
+    @keyframes pulse-dot {
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .img-hover {
+      transition: transform 700ms cubic-bezier(0.25,1,0.5,1), opacity 700ms cubic-bezier(0.25,1,0.5,1);
+    }
+    .group:hover .img-hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .card-hover {
+      transition: all 300ms cubic-bezier(0.25,1,0.5,1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+    }
+
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-white text-stone-900 antialiased">
+
+  <!-- Decorative blobs -->
+  <div class="fixed top-20 right-0 w-64 h-64 rounded-full pointer-events-none" style="background: rgba(255,237,213,0.5); filter: blur(64px);"></div>
+  <div class="fixed bottom-40 left-0 w-64 h-64 rounded-full pointer-events-none" style="background: rgba(255,237,213,0.35); filter: blur(64px);"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 nav-blur bg-white/80 border-b border-stone-100">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-stone-900 rounded-lg flex items-center justify-center">
+          <span class="iconify text-white text-sm" data-icon="ph:lightning-fill"></span>
+        </div>
+        <span class="font-medium text-stone-900 tracking-tight">DigitalForge</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#servicios" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Servicios</a>
+        <a href="#proceso" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Proceso</a>
+        <a href="#precios" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Precios</a>
+        <a href="#testimonios" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Testimonios</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#precios" class="hidden sm:inline-flex text-sm text-stone-500 hover:text-stone-900 transition-colors duration-300">Iniciar sesión</a>
+        <a href="#contacto" class="inline-flex items-center gap-2 bg-stone-900 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+          Empezar ahora
+          <span class="iconify text-xs" data-icon="ph:arrow-right"></span>
+        </a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="mobileMenuBtn" class="md:hidden text-stone-500 hover:text-stone-900 transition-colors">
+        <span class="iconify text-xl" data-icon="ph:list"></span>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-100 bg-white/95 nav-blur">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-4">
+        <a href="#servicios" class="text-sm text-stone-500 hover:text-orange-600 transition-colors py-2">Servicios</a>
+        <a href="#proceso" class="text-sm text-stone-500 hover:text-orange-600 transition-colors py-2">Proceso</a>
+        <a href="#precios" class="text-sm text-stone-500 hover:text-orange-600 transition-colors py-2">Precios</a>
+        <a href="#testimonios" class="text-sm text-stone-500 hover:text-orange-600 transition-colors py-2">Testimonios</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 mb-32 px-6 relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-3xl">
+        <!-- Status badge -->
+        <div class="animate-fade-in-up inline-flex items-center gap-2 px-3 py-1.5 bg-stone-50/50 border border-stone-200 rounded-full mb-8">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse-dot"></span>
+          <span class="text-xs font-medium text-stone-600">3 plazas disponibles este mes</span>
+        </div>
+
+        <h1 class="animate-fade-in-up delay-100 text-5xl md:text-7xl font-medium tracking-tight leading-[1.1] text-stone-900 mb-6">
+          Transformamos ideas en
+          <span class="text-orange-600">productos digitales</span>
+          que escalan
+        </h1>
+
+        <p class="animate-fade-in-up delay-200 text-lg md:text-xl text-stone-600 leading-relaxed mb-10 max-w-2xl">
+          Diseño UX, desarrollo web y estrategias de crecimiento digital. Entregamos resultados medibles desde la primera semana.
+        </p>
+
+        <div class="animate-fade-in-up delay-300 flex flex-col sm:flex-row gap-4">
+          <a href="#contacto" class="inline-flex items-center justify-center gap-2 bg-stone-900 text-white text-sm font-medium px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+            Solicitar consulta gratuita
+            <span class="iconify text-xs" data-icon="ph:arrow-right"></span>
+          </a>
+          <a href="#servicios" class="inline-flex items-center justify-center gap-2 border border-stone-200 text-stone-600 text-sm font-medium px-6 py-3 rounded-lg hover:border-orange-600 hover:text-orange-600 transition-all duration-300">
+            Ver servicios
+            <span class="iconify text-xs" data-icon="ph:arrow-down"></span>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="animate-fade-in-up delay-400 mt-16 flex flex-wrap gap-8 md:gap-16">
+          <div>
+            <div class="text-2xl font-medium text-stone-900">120+</div>
+            <div class="text-xs text-stone-400 uppercase tracking-wider mt-1">Proyectos entregados</div>
+          </div>
+          <div>
+            <div class="text-2xl font-medium text-stone-900">98%</div>
+            <div class="text-xs text-stone-400 uppercase tracking-wider mt-1">Satisfacción cliente</div>
+          </div>
+          <div>
+            <div class="text-2xl font-medium text-stone-900">3.2x</div>
+            <div class="text-xs text-stone-400 uppercase tracking-wider mt-1">ROI promedio</div>
+          </div>
+          <div>
+            <div class="text-2xl font-medium text-stone-900">48h</div>
+            <div class="text-xs text-stone-400 uppercase tracking-wider mt-1">Primera entrega</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted By -->
+  <section class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-xs font-mono uppercase text-stone-400 tracking-wider mb-8 text-center">Empresas que confían en nosotros</p>
+      <div class="flex flex-wrap items-center justify-center gap-10 md:gap-16 opacity-40">
+        <span class="text-lg font-medium text-stone-900 tracking-tight">MercadoLibre</span>
+        <span class="text-lg font-medium text-stone-900 tracking-tight">Rappi</span>
+        <span class="text-lg font-medium text-stone-900 tracking-tight">Nubank</span>
+        <span class="text-lg font-medium text-stone-900 tracking-tight">Globant</span>
+        <span class="text-lg font-medium text-stone-900 tracking-tight">Despegar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicios" class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase text-stone-400 tracking-wider">01 — Servicios</span>
+        <h2 class="text-2xl font-medium tracking-tight text-stone-900 mt-3 mb-4">Todo lo que necesitas para dominar lo digital</h2>
+        <p class="text-stone-600 text-base leading-relaxed max-w-2xl">Desde la concepción hasta el lanzamiento, cubrimos cada fase del ciclo de vida de tu producto digital.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
+        <!-- Service 1 -->
+        <div class="group cursor-pointer">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-stone-200 mb-6">
+            <img src="https://picsum.photos/seed/ux-design-creative/800/600.jpg" alt="Diseño UX/UI" class="w-full h-full object-cover img-hover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-medium text-stone-700">
+                <span class="iconify text-orange-600" data-icon="ph:figma-logo-fill"></span>
+                Diseño
+              </span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-lg font-medium text-stone-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">Diseño UX/UI</h3>
+              <p class="text-sm text-stone-500 leading-relaxed max-w-sm">Interfaces intuitivas basadas en investigación de usuarios, prototipado rápido y diseño visual que convierte visitantes en clientes.</p>
+            </div>
+            <span class="iconify text-stone-300 group-hover:text-orange-600 group-hover:translate-x-1 transition-all duration-300 mt-1 flex-shrink-0" data-icon="ph:arrow-up-right"></span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="group cursor-pointer">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-stone-200 mb-6">
+            <img src="https://picsum.photos/seed/web-development-code/800/600.jpg" alt="Desarrollo Web" class="w-full h-full object-cover img-hover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-medium text-stone-700">
+                <span class="iconify text-orange-600" data-icon="ph:code-fill"></span>
+                Desarrollo
+              </span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-lg font-medium text-stone-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">Desarrollo Web & Apps</h3>
+              <p class="text-sm text-stone-500 leading-relaxed max-w-sm">Aplicaciones web progresivas, plataformas SaaS y apps móviles construidas con arquitectura escalable y rendimiento óptimo.</p>
+            </div>
+            <span class="iconify text-stone-300 group-hover:text-orange-600 group-hover:translate-x-1 transition-all duration-300 mt-1 flex-shrink-0" data-icon="ph:arrow-up-right"></span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="group cursor-pointer">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-stone-200 mb-6">
+            <img src="https://picsum.photos/seed/digital-marketing-strategy/800/600.jpg" alt="Marketing Digital" class="w-full h-full object-cover img-hover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-medium text-stone-700">
+                <span class="iconify text-orange-600" data-icon="ph:chart-line-up-fill"></span>
+                Marketing
+              </span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-lg font-medium text-stone-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">Growth & Marketing Digital</h3>
+              <p class="text-sm text-stone-500 leading-relaxed max-w-sm">SEO técnico, campañas de adquisición, automatización de funnels y estrategias de contenido que generan demanda constante.</p>
+            </div>
+            <span class="iconify text-stone-300 group-hover:text-orange-600 group-hover:translate-x-1 transition-all duration-300 mt-1 flex-shrink-0" data-icon="ph:arrow-up-right"></span>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="group cursor-pointer">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden relative bg-stone-200 mb-6">
+            <img src="https://picsum.photos/seed/brand-identity-design/800/600.jpg" alt="Branding" class="w-full h-full object-cover img-hover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-medium text-stone-700">
+                <span class="iconify text-orange-600" data-icon="ph:palette-fill"></span>
+                Branding
+              </span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-lg font-medium text-stone-900 mb-2 group-hover:text-orange-600 transition-colors duration-300">Identidad & Branding Digital</h3>
+              <p class="text-sm text-stone-500 leading-relaxed max-w-sm">Sistemas de marca completos, design systems y guías visuales que posicionan tu producto como líder en su categoría.</p>
+            </div>
+            <span class="iconify text-stone-300 group-hover:text-orange-600 group-hover:translate-x-1 transition-all duration-300 mt-1 flex-shrink-0" data-icon="ph:arrow-up-right"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section id="proceso" class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-16">
+        <span class="text-xs font-mono uppercase text-stone-400 tracking-wider">02 — Proceso</span>
+        <h2 class="text-2xl font-medium tracking-tight text-stone-900 mt-3 mb-4">De la idea al producto en 4 fases</h2>
+        <p class="text-stone-600 text-base leading-relaxed max-w-2xl">Un metodología probada que elimina la incertidumbre y maximiza el retorno de cada inversión.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Step 1 -->
+        <div class="card-hover relative p-6 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="text-xs font-mono text-stone-400 mb-4">01</div>
+          <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center mb-4">
+            <span class="iconify text-orange-600 text-lg" data-icon="ph:magnifying-glass"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Descubrimiento</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Investigamos tu mercado, usuarios y competencia para definir la estrategia correcta.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card-hover relative p-6 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="text-xs font-mono text-stone-400 mb-4">02</div>
+          <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center mb-4">
+            <span class="iconify text-orange-600 text-lg" data-icon="ph:pencil-ruler"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Diseño</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Prototipamos y validamos cada pantalla antes de escribir una sola línea de código.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card-hover relative p-6 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="text-xs font-mono text-stone-400 mb-4">03</div>
+          <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center mb-4">
+            <span class="iconify text-orange-600 text-lg" data-icon="ph:terminal-window"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Desarrollo</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Construimos con sprints semanales, entregas incrementales y código limpio.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="card-hover relative p-6 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="text-xs font-mono text-stone-400 mb-4">04</div>
+          <div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center mb-4">
+            <span class="iconify text-orange-600 text-lg" data-icon="ph:rocket-launch"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Lanzamiento</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Deploy, monitoreo y optimización continua para garantizar el éxito desde el día uno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase text-stone-400 tracking-wider">03 — Diferenciadores</span>
+        <h2 class="text-2xl font-medium tracking-tight text-stone-900 mt-3 mb-4">Por qué elegirnos</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+        <!-- Feature 1 -->
+        <div class="group">
+          <div class="mb-4">
+            <span class="iconify text-2xl text-stone-400 group-hover:text-orange-600 transition-colors duration-300" data-icon="ph:clock-countdown"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Entrega en 48 horas</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Primera entrega tangible en menos de dos días. Sin esperas infinitas, sin sorpresas.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="group">
+          <div class="mb-4">
+            <span class="iconify text-2xl text-stone-400 group-hover:text-orange-600 transition-colors duration-300" data-icon="ph:shield-check"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Código garantizado</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">6 meses de garantía en todo el código. Si algo falla, lo arreglamos sin costo adicional.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="group">
+          <div class="mb-4">
+            <span class="iconify text-2xl text-stone-400 group-hover:text-orange-600 transition-colors duration-300" data-icon="ph:users-three"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Equipo dedicado</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">No freelancers aleatorios. Un equipo sénior asignado exclusivamente a tu proyecto.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="group">
+          <div class="mb-4">
+            <span class="iconify text-2xl text-stone-400 group-hover:text-orange-600 transition-colors duration-300" data-icon="ph:chart-bar"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Datos, no suposiciones</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Cada decisión respaldada por métricas reales y herramientas de analítica avanzada.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="group">
+          <div class="mb-4">
+            <span class="iconify text-2xl text-stone-400 group-hover:text-orange-600 transition-colors duration-300" data-icon="ph:arrows-clockwise"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Iteración continua</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Mejoramos tu producto basándonos en datos de uso real, no solo en opiniones.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="group">
+          <div class="mb-4">
+            <span class="iconify text-2xl text-stone-400 group-hover:text-orange-600 transition-colors duration-300" data-icon="ph:lock-key"></span>
+          </div>
+          <h3 class="text-base font-medium text-stone-900 mb-2">Seguridad enterprise</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">Encriptación, auditorías de seguridad y cumplimiento de normativas internacionales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="precios" class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs font-mono uppercase text-stone-400 tracking-wider">04 — Precios</span>
+        <h2 class="text-2xl font-medium tracking-tight text-stone-900 mt-3 mb-4">Planes transparentes, sin letra pequeña</h2>
+        <p class="text-stone-600 text-base leading-relaxed max-w-xl mx-auto">Elige el plan que se adapte a tu etapa. Todos incluyen soporte directo y garantía de satisfacción.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Plan Starter -->
+        <div class="card-hover p-8 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="text-xs font-mono uppercase text-stone-400 tracking-wider mb-2">Starter</div>
+          <div class="flex items-baseline gap-1 mb-1">
+            <span class="text-3xl font-medium text-stone-900">$2,499</span>
+            <span class="text-sm text-stone-400">USD</span>
+          </div>
+          <p class="text-sm text-stone-500 mb-6">Pago único · Ideal para MVPs</p>
+          <div class="border-t border-stone-100 pt-6 space-y-3 mb-8">
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Diseño de hasta 5 pantallas
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Landing page responsive
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              SEO básico incluido
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              2 rondas de revisión
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-400">
+              <span class="iconify" data-icon="ph:x-circle"></span>
+              Automatización
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-400">
+              <span class="iconify" data-icon="ph:x-circle"></span>
+              Soporte post-lanzamiento
+            </div>
+          </div>
+          <a href="#contacto" class="block text-center border border-stone-200 text-stone-600 text-sm font-medium px-6 py-3 rounded-lg hover:border-orange-600 hover:text-orange-600 transition-all duration-300">
+            Elegir Starter
+          </a>
+        </div>
+
+        <!-- Plan Growth (Featured) -->
+        <div class="card-hover p-8 border-2 border-stone-900 rounded-2xl bg-white relative">
+          <div class="absolute -top-3 left-8 px-3 py-1 bg-stone-900 text-white text-xs font-medium rounded-full">
+            Más popular
+          </div>
+          <div class="text-xs font-mono uppercase text-orange-600 tracking-wider mb-2">Growth</div>
+          <div class="flex items-baseline gap-1 mb-1">
+            <span class="text-3xl font-medium text-stone-900">$5,999</span>
+            <span class="text-sm text-stone-400">USD</span>
+          </div>
+          <p class="text-sm text-stone-500 mb-6">Pago único · Para productos que escalan</p>
+          <div class="border-t border-stone-100 pt-6 space-y-3 mb-8">
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Diseño de hasta 15 pantallas
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Web app completa
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              SEO avanzado + Analytics
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Iteraciones ilimitadas
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Automatización de flujos
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              3 meses de soporte
+            </div>
+          </div>
+          <a href="#contacto" class="block text-center bg-stone-900 text-white text-sm font-medium px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+            Elegir Growth
+          </a>
+        </div>
+
+        <!-- Plan Enterprise -->
+        <div class="card-hover p-8 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="text-xs font-mono uppercase text-stone-400 tracking-wider mb-2">Enterprise</div>
+          <div class="flex items-baseline gap-1 mb-1">
+            <span class="text-3xl font-medium text-stone-900">Custom</span>
+          </div>
+          <p class="text-sm text-stone-500 mb-6">Presupuesto personalizado</p>
+          <div class="border-t border-stone-100 pt-6 space-y-3 mb-8">
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Todo de Growth incluido
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              App móvil (iOS + Android)
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Integraciones enterprise
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              Equipo dedicado full-time
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              SLA garantizado 99.9%
+            </div>
+            <div class="flex items-center gap-3 text-sm text-stone-600">
+              <span class="iconify text-orange-600" data-icon="ph:check-circle-fill"></span>
+              12 meses de soporte
+            </div>
+          </div>
+          <a href="#contacto" class="block text-center border border-stone-200 text-stone-600 text-sm font-medium px-6 py-3 rounded-lg hover:border-orange-600 hover:text-orange-600 transition-all duration-300">
+            Contactar ventas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonios" class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-12">
+        <span class="text-xs font-mono uppercase text-stone-400 tracking-wider">05 — Testimonios</span>
+        <h2 class="text-2xl font-medium tracking-tight text-stone-900 mt-3 mb-4">Lo que dicen nuestros clientes</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="card-hover p-8 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+          </div>
+          <p class="text-stone-600 text-sm leading-relaxed mb-6">"DigitalForge transformó nuestra idea en un producto que los usuarios aman. En 6 semanas pasamos de un wireframe a 10,000 usuarios activos. El ROI fue de 4x en el primer trimestre."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-stone-200 overflow-hidden">
+              <img src="https://picsum.photos/seed/person-maria/80/80.jpg" alt="María González" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-medium text-stone-900">María González</div>
+              <div class="text-xs text-stone-400">CEO, TaskFlow</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="card-hover p-8 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+          </div>
+          <p class="text-stone-600 text-sm leading-relaxed mb-6">"El nivel de detalle en el diseño y la calidad del código superaron nuestras expectativas. El equipo de DigitalForge trabaja como una extensión natural de nuestro equipo interno."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-stone-200 overflow-hidden">
+              <img src="https://picsum.photos/seed/person-carlos/80/80.jpg" alt="Carlos Méndez" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-medium text-stone-900">Carlos Méndez</div>
+              <div class="text-xs text-stone-400">CTO, PayNova</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="card-hover p-8 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+          </div>
+          <p class="text-stone-600 text-sm leading-relaxed mb-6">"La estrategia de growth que implementaron triplicó nuestra tasa de conversión en 90 días. No solo construyen, entienden el negocio y proponen soluciones que realmente funcionan."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-stone-200 overflow-hidden">
+              <img src="https://picsum.photos/seed/person-lucia/80/80.jpg" alt="Lucía Ramírez" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-medium text-stone-900">Lucía Ramírez</div>
+              <div class="text-xs text-stone-400">Head of Growth, Eduka</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="card-hover p-8 border border-stone-200/50 rounded-2xl bg-white">
+          <div class="flex items-center gap-1 mb-4">
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+            <span class="iconify text-orange-600" data-icon="ph:star-fill"></span>
+          </div>
+          <p class="text-stone-600 text-sm leading-relaxed mb-6">"Migraron toda nuestra plataforma legacy a una arquitectura moderna sin downtime. La velocidad de carga mejoró un 300% y los costos de servidor se redujeron a la mitad."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-stone-200 overflow-hidden">
+              <img src="https://picsum.photos/seed/person-andres/80/80.jpg" alt="Andrés Vega" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-medium text-stone-900">Andrés Vega</div>
+              <div class="text-xs text-stone-400">VP Engineering, LogiTrack</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact Section -->
+  <section id="contacto" class="mb-32 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="rounded-3xl bg-stone-50 border border-stone-200/50 p-8 md:p-16">
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-10">
+            <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-stone-900 mb-4">¿Listo para construir algo extraordinario?</h2>
+            <p class="text-stone-600 text-base leading-relaxed">Cuéntanos sobre tu proyecto y te responderemos con un plan de acción personalizado en menos de 24 horas.</p>
+          </div>
+
+          <form id="contactForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-medium text-stone-500 uppercase tracking-wider mb-2">Nombre</label>
+                <input type="text" placeholder="Tu nombre" required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-lg text-sm text-stone-900 placeholder:text-stone-300 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-500 uppercase tracking-wider mb-2">Email</label>
+                <input type="email" placeholder="tu@empresa.com" required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-lg text-sm text-stone-900 placeholder:text-stone-300 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-500 uppercase tracking-wider mb-2">Tipo de proyecto</label>
+              <select required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-lg text-sm text-stone-900 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23a8a29e%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: right 12px center;">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option>Diseño UX/UI</option>
+                <option>Desarrollo Web</option>
+                <option>App Móvil</option>
+                <option>Growth & Marketing</option>
+                <option>Branding</option>
+                <option>Proyecto completo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-500 uppercase tracking-wider mb-2">Cuéntanos sobre tu proyecto</label>
+              <textarea rows="4" placeholder="Describe brevemente tu idea, objetivos y presupuesto estimado..." required class="w-full px-4 py-3 bg-white border border-stone-200 rounded-lg text-sm text-stone-900 placeholder:text-stone-300 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors resize-none"></textarea>
+            </div>
+            <div class="flex items-center justify-between flex-wrap gap-4">
+              <p class="text-xs text-stone-400">Respuesta garantizada en menos de 24h</p>
+              <button type="submit" class="inline-flex items-center gap-2 bg-stone-900 text-white text-sm font-medium px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+                Enviar solicitud
+                <span class="iconify text-xs" data-icon="ph:paper-plane-tilt-fill"></span>
+              </button>
+            </div>
+            <!-- Success message (hidden by default) -->
+            <div id="formSuccess" class="hidden p-4 bg-green-50 border border-green-200 rounded-lg">
+              <div class="flex items-center gap-2 text-sm text-green-700">
+                <span class="iconify text-green-600" data-icon="ph:check-circle-fill"></span>
+                ¡Solicitud enviada! Te contactaremos en las próximas 24 horas.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 px-6 py-16">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-stone-900 rounded-lg flex items-center justify-center">
+              <span class="iconify text-white text-sm" data-icon="ph:lightning-fill"></span>
+            </div>
+            <span class="font-medium text-stone-900 tracking-tight">DigitalForge</span>
+          </a>
+          <p class="text-sm text-stone-500 leading-relaxed mb-4">Transformamos ideas en productos digitales de alto impacto.</p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="text-stone-400 hover:text-orange-600 transition-colors duration-300">
+              <span class="iconify text-lg" data-icon="ph:twitter-logo-fill"></span>
+            </a>
+            <a href="#" class="text-stone-400 hover:text-orange-600 transition-colors duration-300">
+              <span class="iconify text-lg" data-icon="ph:linkedin-logo-fill"></span>
+            </a>
+            <a href="#" class="text-stone-400 hover:text-orange-600 transition-colors duration-300">
+              <span class="iconify text-lg" data-icon="ph:instagram-logo-fill"></span>
+            </a>
+            <a href="#" class="text-stone-400 hover:text-orange-600 transition-colors duration-300">
+              <span class="iconify text-lg" data-icon="ph:dribbble-logo-fill"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="text-xs font-mono uppercase text-stone-400 tracking-wider mb-4">Servicios</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Diseño UX/UI</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Desarrollo Web</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Apps Móviles</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Growth Marketing</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Branding</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-xs font-mono uppercase text-stone-400 tracking-wider mb-4">Empresa</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Sobre nosotros</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Proceso</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Casos de estudio</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Blog</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Carreras</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-xs font-mono uppercase text-stone-400 tracking-wider mb-4">Legal</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Privacidad</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Términos</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Cookies</a></li>
+            <li><a href="#" class="text-sm text-stone-500 hover:text-orange-600 transition-colors duration-300">Licencias</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-100 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-stone-400">© 2025 DigitalForge. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse-dot"></span>
+          <span class="text-xs text-stone-400">Todos los sistemas operativos</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="fixed bottom-8 right-8 w-10 h-10 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-400 hover:text-orange-600 hover:border-orange-600 transition-all duration-300 opacity-0 pointer-events-none z-50 shadow-sm">
+    <span class="iconify" data-icon="ph:arrow-up"></span>
+  </button>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Form submission
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('hidden');
+      contactForm.querySelectorAll('input, select, textarea').forEach(el => {
+        el.disabled = true;
+        el.style.opacity = '0.5';
+      });
+      contactForm.querySelector('button[type="submit"]').disabled = true;
+      contactForm.querySelector('button[type="submit"]').style.opacity = '0.5';
+
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+        contactForm.reset();
+        contactForm.querySelectorAll('input, select, textarea').forEach(el => {
+          el.disabled = false;
+          el.style.opacity = '1';
+        });
+        contactForm.querySelector('button[type="submit"]').disabled = false;
+        contactForm.querySelector('button[type="submit"]').style.opacity = '1';
+      }, 5000);
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.remove('opacity-0', 'pointer-events-none');
+        backToTop.classList.add('opacity-100');
+      } else {
+        backToTop.classList.add('opacity-0', 'pointer-events-none');
+        backToTop.classList.remove('opacity-100');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Scroll-triggered animations using Intersection Observer
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe all section headings and cards for scroll animation
+    document.querySelectorAll('#servicios .group, #proceso .card-hover, #precios .card-hover, #testimonios .card-hover').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.animationDelay = `${i * 0.1}s`;
+      observer.observe(el);
+    });
+
+    // Active nav link highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-orange-600');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('text-orange-600');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
